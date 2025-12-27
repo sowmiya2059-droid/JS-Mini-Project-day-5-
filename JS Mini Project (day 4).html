@@ -1,0 +1,507 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Project (Day4)</title>
+    <link rel="Sytlesheet" href="Style.css">
+    <style>
+     /*1*/
+     .container {
+            width: 350px;
+            background: #fff;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2e86de;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1e6bb8;
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            padding-left: 10px;
+        }
+/*2*/
+.container {
+            width: 350px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .button {
+            width: 100%;
+            padding: 10px;
+            background: #2e86de;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1e6bb8;
+        }
+        .outputs {
+            margin-top: 20px;
+            padding-left: 5px;
+            font-size: 18px;
+        }
+/*3*/
+.container {
+            width: 350px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1e7c34;
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+/*4*/
+/*5*/
+.atm-box {
+            width: 350px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005ec4;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            font-size: 18px;
+            min-height: 40px;
+        }
+/*6*/
+.container {
+            width: 400px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #1e7c34;
+        }
+        .removeBtn {
+            background: #dc3545;
+        }
+        .removeBtn:hover {
+            background: #b52b36;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f1f3f5;
+            border-radius: 6px;
+            min-height: 40px;
+        }
+    </style>
+
+</head>
+<body>
+<h1>Mini Project 1 : Multiplication Table Generator</h1>
+<div class="container">
+    <h2>Multiplication Table</h2>
+    
+    <input type="number" id="num" placeholder="Enter a number">
+
+    <button onclick="generateTable()">Generate Table</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    function generateTable() {
+        let num = document.getElementById("num").value;
+        let resultArea = document.getElementById("result");
+        resultArea.innerHTML = ""; // Clear previous output
+
+        if(num === "") {
+            resultArea.innerHTML = "Please enter a number!";
+            return;
+        }
+
+        for(let i = 1; i <= 10; i++) {
+            resultArea.innerHTML += ${num} × ${i} = ${num * i} <br>;
+        }
+    }
+</script><hr>
+    
+
+<h1>Mini Project 2 :  Sum of Digits of a Number </h1>
+
+    <div class="container">
+    <h2>Digit Sum Calculator</h2>
+
+    <input type="number" id="number" placeholder="Enter a positive number">
+
+    <button onclick="calculateSum()">Calculate Digit Sum</button>
+
+    <div class="outputs" id="result"></div>
+</div>
+
+<script>
+    function calculateSum() {
+        let num = document.getElementById("number").value;
+        let sum = 0;
+
+        if (num === "" || num < 0) {
+            document.getElementById("result").innerHTML = "Please enter a positive number.";
+            return;
+        }
+
+        // Convert to integer
+        num = parseInt(num);
+
+        // While loop to extract and sum digits
+        while (num > 0) {
+            let lastDigit = num % 10; // Extract the last digit
+            sum += lastDigit;          // Add to sum
+            num = Math.floor(num / 10); // Remove last digit
+        }
+
+        document.getElementById("result").innerHTML = 
+            "Sum of digits: <b>" + sum + "</b>";
+    }
+</script><hr>
+
+<h1>Mini Project 3: Multiples of a Number Finder </h1>
+
+    <div class="container">
+    <h2>Multiples Finder (1 to 100)</h2>
+
+    <input type="number" id="num" placeholder="Enter a number">
+
+    <button onclick="findMultiples()">Show Multiples</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    function findMultiples() {
+        let num = document.getElementById("num").value;
+        let output = document.getElementById("result");
+        output.innerHTML = "";
+
+        if (num === "" || num <= 0) {
+            output.innerHTML = "Please enter a valid positive number.";
+            return;
+        }
+
+        num = parseInt(num);
+
+        output.innerHTML = <b>Multiples of ${num} between 1 and 100:</b><br><br>;
+
+        // Loop from 1 to 100 and check multiples
+        for (let i = 1; i <= 100; i++) {
+            if (i % num === 0) {
+                output.innerHTML += i + " ";
+            }
+        }
+    }
+</script><hr>
+
+<h1>Mini Project 4: Pattern Generator</h1>
+
+<div class="container">
+    <h2>Star Pattern Generator</h2>
+
+    <input type="number" id="rows" placeholder="Enter number of rows">
+
+    <button onclick="generatePattern()">Generate Pattern</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    function generatePattern() {
+        let rows = document.getElementById("rows").value;
+        let output = document.getElementById("result");
+        output.innerHTML = "";
+
+        if (rows === "" || rows <= 0) {
+            output.innerHTML = "Please enter a positive number.";
+            return;
+        }
+
+        let pattern = "";
+
+        // Triangle Star Pattern
+        for (let i = 1; i <= rows; i++) {
+            for (let j = 1; j <= i; j++) {
+                pattern += "* ";
+            }
+            pattern += "\n"; // New line after each row
+        }
+
+        output.innerText = pattern;
+    }
+</script><hr>
+
+<h1>Mini Project 5 : ATM Cash Withdrawal System</h1>
+
+    <div class="atm-box">
+    <h2>ATM Withdrawal System</h2>
+
+    <!-- PIN Input -->
+    <input type="password" id="pin" placeholder="Enter 4-digit PIN">
+
+    <button onclick="verifyPin()">Login</button>
+
+    <div id="atmScreen" style="display:none; margin-top: 20px;">
+        
+        <h3>Your Balance: <span id="balance">5000</span> ₹</h3>
+
+        <!-- Withdrawal Amount Input -->
+        <input type="number" id="withdrawAmount" placeholder="Enter amount to withdraw">
+
+        <button onclick="withdrawMoney()">Withdraw</button>
+    </div>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    let userPIN = "1234";      // Fixed PIN for demo
+    let balance = 5000;        // Starting balance
+
+    function verifyPin() {
+        let enteredPin = document.getElementById("pin").value;
+        let result = document.getElementById("result");
+
+        if (enteredPin === userPIN) {
+            result.innerHTML = "PIN Verified. Welcome!";
+            document.getElementById("atmScreen").style.display = "block";
+        } else {
+            result.innerHTML = "Invalid PIN. Try again.";
+        }
+    }
+
+    function withdrawMoney() {
+        let amount = Number(document.getElementById("withdrawAmount").value);
+        let result = document.getElementById("result");
+
+        if (amount <= 0) {
+            result.innerHTML = "Enter a valid amount.";
+            return;
+        }
+
+        if (amount > balance) {
+            result.innerHTML = "Insufficient balance!";
+            return;
+        }
+
+        balance -= amount;
+        document.getElementById("balance").innerText = balance;
+        result.innerHTML = Withdrawal Successful! You withdrew ₹${amount}.;
+    }
+</script><hr>
+
+<h1>Mini Project 6 : Shopping Cart System</h1>
+
+    <div class="container">
+    <h2>Shopping Cart System</h2>
+
+    <!-- Input fields -->
+    <input type="text" id="itemName" placeholder="Enter item name">
+    <input type="number" id="itemPrice" placeholder="Enter item price">
+
+    <button onclick="addItem()">Add to Cart</button>
+    <button class="removeBtn" onclick="removeItem()">Remove Item</button>
+
+    <!-- Cart Display -->
+    <h3>Cart Items:</h3>
+    <ul id="cartList"></ul>
+
+    <h3>Total Price: ₹<span id="total">0</span></h3>
+
+    <div class="output" id="message"></div>
+
+    <!-- Exit Button -->
+    <button onclick="exitShopping()" style="background:#6c757d;">Exit</button>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function updateCartDisplay() {
+        let cartList = document.getElementById("cartList");
+        cartList.innerHTML = "";
+
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = ${item.name} - ₹${item.price};
+            cartList.appendChild(li);
+        });
+
+        document.getElementById("total").innerText = total;
+    }
+
+    function addItem() {
+        let name = document.getElementById("itemName").value;
+        let price = Number(document.getElementById("itemPrice").value);
+        let msg = document.getElementById("message");
+
+        if (name === "" || price <= 0) {
+            msg.innerHTML = "Enter valid item name and price.";
+            return;
+        }
+
+        cart.push({ name, price });
+        total += price;
+
+        msg.innerHTML = Added: ${name} for ₹${price};
+
+        updateCartDisplay();
+
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+    }
+
+    function removeItem() {
+        let name = document.getElementById("itemName").value;
+        let msg = document.getElementById("message");
+
+        if (name === "") {
+            msg.innerHTML = "Enter the item name you want to remove.";
+            return;
+        }
+
+        let index = cart.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+
+        if (index === -1) {
+            msg.innerHTML = "Item not found in cart!";
+            return;
+        }
+
+        total -= cart[index].price;
+        msg.innerHTML = Removed: ${cart[index].name};
+        cart.splice(index, 1);
+
+        updateCartDisplay();
+    }
+
+    function exitShopping() {
+        document.getElementById("message").innerHTML = "You typed 'exit'. Shopping stopped.";
+    }
+</script>
+
+
+</body>
+</html>
